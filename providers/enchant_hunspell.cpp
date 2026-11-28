@@ -438,7 +438,10 @@ static int
 hunspell_provider_dictionary_exists (EnchantProvider * me,
 				     const char *const tag)
 {
-	return hunspell_find_dictionary(me, tag) != NULL;
+	char *filename = hunspell_find_dictionary(me, tag);
+	bool exists = filename != NULL;
+	g_free(filename);
+	return exists;
 }
 
 static const char *
