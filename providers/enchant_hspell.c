@@ -46,8 +46,6 @@
 
 #define HSPELL_MAIN_SUFFIX ".wgz"
 
-static EnchantProvider *provider;
-
 /**
  * convert struct corlist to **char
  * the **char must be g_freed
@@ -190,7 +188,7 @@ hspell_provider_request_dict (EnchantProvider * me, const char *const tag)
 		return NULL;
 	}
 
-	EnchantProviderDict *dict = enchant_provider_dict_new (provider, tag);
+	EnchantProviderDict *dict = enchant_provider_dict_new (me, tag);
 	if (dict == NULL)
 		return NULL;
 	dict->user_data = (void *) hspell_dict;
@@ -253,19 +251,12 @@ hspell_provider_describe (EnchantProvider * me _GL_UNUSED)
 	return "Hspell Provider";
 }
 
-static void
-hspell_provider_dispose (EnchantProvider * me _GL_UNUSED)
-{
-	provider = NULL;
-}
-
 EnchantProvider *init_enchant_provider (void);
 
 EnchantProvider *
 init_enchant_provider (void)
 {
-	provider = enchant_provider_new ();
-	provider->dispose = hspell_provider_dispose;
+	EnchantProvider *provider = enchant_provider_new ();
 	provider->request_dict = hspell_provider_request_dict;
 	provider->dispose_dict = hspell_provider_dispose_dict;
 	provider->identify = hspell_provider_identify;
