@@ -36,8 +36,6 @@
 #include "enchant-provider.h"
 
 
-static EnchantProvider *provider;
-
 static bool zemberek_service_is_running ()
 {
   GError *Error = NULL;
@@ -176,7 +174,7 @@ zemberek_provider_request_dict(EnchantProvider *me, const char *tag)
       {
         Zemberek* checker = new Zemberek();
 
-        EnchantProviderDict* dict = enchant_provider_dict_new(provider, tag);
+        EnchantProviderDict* dict = enchant_provider_dict_new(me, tag);
         if (dict == NULL)
                 return NULL;
         dict->user_data = (void *) checker;
@@ -233,17 +231,10 @@ zemberek_provider_list_dicts (EnchantProvider * me _GL_UNUSED,
     }
 }
 
-static
-zemberek_provider_dispose (EnchantProvider * me _GL_UNUSED)
-{
-	provider = NULL;
-}
-
 EnchantProvider *
 init_enchant_provider(void)
 {
-    provider = enchant_provider_new ();
-    provider->dispose = zemberek_provider_dispose;
+    EnchantProvider *provider = enchant_provider_new ();
     provider->request_dict = zemberek_provider_request_dict;
     provider->dispose_dict = zemberek_provider_dispose_dict;
     provider->identify = zemberek_provider_identify;

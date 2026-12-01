@@ -47,8 +47,6 @@
 
 using namespace std;
 
-static EnchantProvider *provider;
-
 // EnchantProviderDict functions
 static int nuspell_dict_check(EnchantProviderDict* me, const char* const word,
                               size_t len)
@@ -112,7 +110,7 @@ nuspell_provider_request_dict(EnchantProvider* me,
 		return nullptr;
 	}
 
-	EnchantProviderDict* dict = enchant_provider_dict_new(provider, tag);
+	EnchantProviderDict* dict = enchant_provider_dict_new(me, tag);
 	if (dict == nullptr)
 		return nullptr;
 	dict->user_data = static_cast<void*>(dict_cpp.release());
@@ -179,19 +177,12 @@ nuspell_provider_list_dicts(EnchantProvider* me,
 	return dictionary_list;
 }
 
-static void
-nuspell_provider_dispose (_GL_UNUSED EnchantProvider *me)
-{
-	provider = nullptr;
-}
-
 extern "C" EnchantProvider* init_enchant_provider(void);
 
 EnchantProvider *
 init_enchant_provider (void)
 {
-	provider = enchant_provider_new ();
-	provider->dispose = nuspell_provider_dispose;
+	EnchantProvider *provider = enchant_provider_new ();
 	provider->request_dict = nuspell_provider_request_dict;
 	provider->dispose_dict = nuspell_provider_dispose_dict;
 	provider->dictionary_exists = nuspell_provider_dictionary_exists;

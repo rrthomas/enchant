@@ -56,8 +56,6 @@
 
 /***************************************************************************/
 
-static EnchantProvider *provider;
-
 static const char *empty_string = "";
 
 static char *do_iconv(GIConv conv, const char *word) {
@@ -413,7 +411,7 @@ hunspell_provider_request_dict(EnchantProvider * me, const char *const tag)
 		return NULL;
 	}
 
-	EnchantProviderDict *dict = enchant_provider_dict_new(provider, tag);
+	EnchantProviderDict *dict = enchant_provider_dict_new(me, tag);
 	if (dict == NULL)
 		return NULL;
 	dict->user_data = (void *) checker;
@@ -453,19 +451,12 @@ hunspell_provider_describe (EnchantProvider * me _GL_UNUSED)
 	return "Hunspell Provider";
 }
 
-static void
-hunspell_provider_dispose (EnchantProvider * me _GL_UNUSED)
-{
-	provider = NULL;
-}
-
 EnchantProvider *init_enchant_provider (void);
 
 EnchantProvider *
 init_enchant_provider (void)
 {
-	provider = enchant_provider_new ();
-	provider->dispose = hunspell_provider_dispose;
+	EnchantProvider *provider = enchant_provider_new ();
 	provider->request_dict = hunspell_provider_request_dict;
 	provider->dispose_dict = hunspell_provider_dispose_dict;
 	provider->dictionary_exists = hunspell_provider_dictionary_exists;
