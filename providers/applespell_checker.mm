@@ -27,8 +27,6 @@
 
 #include "enchant-provider.h"
 
-static EnchantProvider *provider;
-
 class AppleSpellChecker
 {
  public:
@@ -215,7 +213,7 @@ static EnchantProviderDict * appleSpell_provider_request_dict (EnchantProvider *
 
 		[ASD->DictionaryName retain];
 
-		EnchantProviderDict * dict = enchant_provider_dict_new (provider, tag);
+		EnchantProviderDict * dict = enchant_provider_dict_new (me, tag);
 		if (!dict)
 			return 0;
 
@@ -276,7 +274,6 @@ static void appleSpell_provider_dispose (EnchantProvider * me)
 			if (checker)
 				delete checker;
 		}
-	provider = 0;
 	}
 }
 
@@ -294,7 +291,7 @@ extern "C" {
 	EnchantProvider *init_enchant_provider (void)
 	{
 		@autoreleasepool {
-			provider = enchant_provider_new ();
+			EnchantProvider *provider = enchant_provider_new ();
 			if (!provider)
 				return 0;
 
