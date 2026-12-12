@@ -1,3 +1,10 @@
+2.8.22 (December 12, 2026)
+--------------------------
+
+This release fixes some memory leaks. Thanks to Christian Hergert and
+Claudio Saavedra for the reports and fixes.
+
+
 2.8.21 (September 3, 2026)
 --------------------------
 
