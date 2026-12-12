@@ -70,7 +70,7 @@ jobs:
     strategy:
       matrix:
         include:
-        - { sys: mingw64, env: x86_64 }
+        - { sys: ucrt64, env: x86_64 }
     steps:
     - uses: msys2/setup-msys2@v2
       with:
@@ -78,18 +78,18 @@ jobs:
         msystem: ${{matrix.sys}}
         install: >-
           patch git groff
-          mingw-w64-${{matrix.env}}-autotools
-          mingw-w64-${{matrix.env}}-pkg-config
-          mingw-w64-${{matrix.env}}-crt
-          mingw-w64-${{matrix.env}}-gcc
-          mingw-w64-${{matrix.env}}-vala
-          mingw-w64-${{matrix.env}}-glib2
-          mingw-w64-${{matrix.env}}-hunspell
-          mingw-w64-${{matrix.env}}-hunspell-en
-          mingw-w64-${{matrix.env}}-nuspell
-          mingw-w64-${{matrix.env}}-unittest-cpp
-          mingw-w64-${{matrix.env}}-doxygen
-          mingw-w64-${{matrix.env}}-graphviz
+          mingw-w64-ucrt-${{matrix.env}}-autotools
+          mingw-w64-ucrt-${{matrix.env}}-pkg-config
+          mingw-w64-ucrt-${{matrix.env}}-crt
+          mingw-w64-ucrt-${{matrix.env}}-gcc
+          mingw-w64-ucrt-${{matrix.env}}-vala
+          mingw-w64-ucrt-${{matrix.env}}-glib2
+          mingw-w64-ucrt-${{matrix.env}}-hunspell
+          mingw-w64-ucrt-${{matrix.env}}-hunspell-en
+          mingw-w64-ucrt-${{matrix.env}}-nuspell
+          mingw-w64-ucrt-${{matrix.env}}-unittest-cpp
+          mingw-w64-ucrt-${{matrix.env}}-doxygen
+          mingw-w64-ucrt-${{matrix.env}}-graphviz
     - uses: actions/checkout@v7
       with: { submodules: true }
     - name: Bootstrap (gnulib and autoreconf)
