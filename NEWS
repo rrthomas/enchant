@@ -1,3 +1,14 @@
+2.8.23 (December 14, 2026)
+--------------------------
+
+This release improves tag normalization, by making it less eager. This means
+that only tags where the part after the language looks like a region (either
+two letters or three digits) is normalized; but e.g. `ca-valencia` is not
+converted to `ca_VALENCIA`, and `en-my-novel` is not converted to
+`en_MY-novel`. Many thanks to Stefan Zipproth for the analysis and suggested
+fix, plus new tests.
+
+
 2.8.22 (December 12, 2026)
 --------------------------
 
